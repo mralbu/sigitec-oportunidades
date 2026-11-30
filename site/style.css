@@ -417,6 +417,24 @@ section[hidden] { display: none !important; }
   font-size: 13px;
 }
 
+/* ------------------------------------------------------------------ rodapé */
+.site-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px 16px;
+  flex-wrap: wrap;
+  padding: 6px 16px;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  color: var(--ink-2);
+  font-size: 12px;
+  flex: none;
+}
+.site-footer .footer-links {
+  white-space: nowrap;
+}
+
 /* ------------------------------------------------------------------ telas estreitas */
 @media (max-width: 1000px) {
   #view-list { flex-direction: column; overflow-y: auto; }

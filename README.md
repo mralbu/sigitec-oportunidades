@@ -55,3 +55,21 @@ sigitec-oportunidades feed -o feed.xml       # feed RSS com as mais recentes
 
 `sigitec-oportunidades --help` lista todas as opções e `sigitec-oportunidades skill`
 explica o CLI e a API do SIGITEC em detalhe.
+
+## Licença e aviso legal
+
+* **Código-fonte:** licenciado sob a [licença MIT](LICENSE). A licença aplica-se
+  **apenas ao código-fonte** deste repositório (`src/`, `site/`, `tests/`, scripts e
+  workflows).
+* **Dados das oportunidades:** [`data/oportunidades.csv`](data/oportunidades.csv), o
+  site e o feed RSS reproduzem informações obtidas exclusivamente das páginas públicas
+  do [SIGITEC Competitividade](https://sigitec-competitividade.petrobras.com.br/v2/public/opportunities).
+  Esses dados **não** estão cobertos pela licença MIT — os direitos sobre os textos e
+  conteúdos das oportunidades pertencem à Petrobras.
+* **Sem vínculo oficial:** este é um projeto independente, não oficial e sem fins
+  comerciais, sem afiliação ou endosso da Petrobras. Prazos, status e requisitos devem
+  ser sempre confirmados diretamente no portal oficial do SIGITEC.
+* **Solicitações de remoção:** caso a Petrobras ou qualquer titular de dados solicite a
+  remoção ou alteração de algum conteúdo, abra uma
+  [issue](https://github.com/mralbu/sigitec-oportunidades/issues) ou entre em contato
+  com o mantenedor.

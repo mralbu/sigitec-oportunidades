@@ -3,6 +3,8 @@ name = "sigitec-oportunidades"
 version = "0.1.0"
 description = "CLI para buscar oportunidades públicas de P&D no SIGITEC Competitividade (Petrobras)"
 readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
 authors = [
     { name = "mralbu", email = "marceloralbuquerque@gmail.com" }
 ]
