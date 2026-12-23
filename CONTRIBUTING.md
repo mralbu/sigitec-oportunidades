@@ -3,7 +3,7 @@
 Requer [uv](https://docs.astral.sh/uv/) e [just](https://just.systems/).
 
 ```sh
-just sync      # cria/atualiza o .venv
+just install   # cria/atualiza o .venv
 just format    # ruff format + ruff check --fix
 just lint      # ruff + ty
 just test      # pytest (sem acesso à rede)
