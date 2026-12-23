@@ -5,6 +5,7 @@ import pytest
 
 from sigitec_oportunidades import api, store
 from sigitec_oportunidades.constants import COLUMNS
+from sigitec_oportunidades.fixtext import fix_record
 
 from .conftest import detail, summary
 
@@ -109,6 +110,17 @@ def test_sync_is_incremental(tmp_path: Path, fake_api):
     assert fake_api.requested == [[10, 20], [20]]
     assert rows[2]["status"] == "J"
     assert store.load_cache(path)[1]["theme"] == "Produção"
+
+
+def test_sync_does_not_refetch_masked_rows(tmp_path: Path, fake_api):
+    path = tmp_path / "op.csv"
+    raw = {"objective": "Dúvidas: fulano@petrobras.com.br"}
+    fake_api.listing = [fix_record(summary(1, 10, **raw))]
+    fake_api.details = {10: fix_record(detail(1, 10, **raw))}
+    store.run_sync(path)
+    store.run_sync(path)
+    assert fake_api.requested == [[10]]
+    assert "fulano" not in path.read_text(encoding="utf-8-sig")
 
 
 def test_sync_failed_detail_is_retried_next_time(tmp_path: Path, fake_api):

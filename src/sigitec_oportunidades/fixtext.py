@@ -5,6 +5,8 @@ cabe nela (marcadores •, travessões –, aspas “ ”, apóstrofos ’, subs
 da API como "¿". O caractere original se perdeu na origem; aqui ele é deduzido pelo
 contexto, só nos padrões sem ambiguidade. O resto (ex.: "Mart¿nez") fica como está.
 As regras são idempotentes: aplicá-las de novo não muda o texto.
+
+Também omite e-mails pessoais (LGPD), mantendo as caixas compartilhadas da Petrobras.
 """
 
 import re
@@ -41,8 +43,21 @@ RULES: list[tuple[re.Pattern[str], str]] = [
     (re.compile(rf"(?<={L}{L}){BAD}(?=[A-ZÀ-Þ][a-zà-ÿ])"), "–"),
 ]
 
+EMAIL_MASK = "[e-mail omitido]"
+# Qualquer e-mail, exceto as caixas compartilhadas "cc-…@petrobras.com.br".
+PERSONAL_EMAIL = re.compile(
+    r"(?<![\w.%+-])(?!cc-[\w.%+-]+@petrobras\.com\.br(?![\w-]|\.\w))"
+    r"[\w.%+-]+@[\w-]+(?:\.[\w-]+)+",
+    re.I,
+)
+
+
+def mask_emails(text: str) -> str:
+    return PERSONAL_EMAIL.sub(EMAIL_MASK, text) if "@" in text else text
+
 
 def fix_text(text: str) -> str:
+    text = mask_emails(text)
     if BAD not in text:
         return text
     for pattern, repl in RULES:
